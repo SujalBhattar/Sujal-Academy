@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11100e">
+<title>Code Lab | Sujal Academy</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b09;--ink:#eee9d8;--muted:#a09d92;--gold:#d8bd68;--chalk:#b7c9bd;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Inter",sans-serif;overflow-x:clip}
+#world{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;pointer-events:none}
+header,main{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 5vw;border-bottom:1px solid var(--line);background:rgba(12,11,9,.6);backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-size:.8rem;letter-spacing:.14em;font-weight:700}
+.logo span{display:grid;place-items:center;width:38px;height:38px;background:#e4dfce;color:var(--bg);font:700 .9rem "DM Mono",monospace;transform:rotate(-4deg)}
+.links a{font:.78rem "DM Mono",monospace;color:var(--muted);text-decoration:none;padding:12px 8px}.links a:hover{color:var(--gold)}
+main{max-width:1200px;margin:0 auto;padding:clamp(24px,4vw,48px) 5vw 80px}
+h1{margin:0;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.04em;line-height:1}
+.sub{margin:10px 0 22px;color:var(--muted);line-height:1.6;max-width:60ch}
+.tabs,.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font-family:inherit}
+.tab,.chip{min-height:42px;padding:8px 16px;background:transparent;border:1px solid var(--line);color:var(--muted);font:.8rem "DM Mono",monospace;cursor:pointer;border-radius:3px}
+.tab:hover,.chip:hover{border-color:var(--gold);color:var(--ink)}
+.tab.on,.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(216,189,104,.08)}
+.chip{min-height:36px;padding:6px 12px;font-size:.74rem}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:8px}
+.pane{background:rgba(14,13,11,.9);border:1px solid var(--line);backdrop-filter:blur(8px);display:flex;flex-direction:column;min-height:420px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font:.72rem "DM Mono",monospace;color:var(--muted)}
+.run{min-height:40px;padding:8px 18px;background:var(--gold);color:#17140c;border:0;font:600 .85rem "Inter",sans-serif;cursor:pointer;border-radius:3px}
+.run:disabled{opacity:.55;cursor:wait}
+textarea{flex:1;width:100%;min-height:380px;padding:14px;background:transparent;border:0;resize:vertical;color:var(--ink);font:.95rem/1.65 "DM Mono",monospace;tab-size:4;outline:none}
+#out{flex:1;margin:0;padding:14px;font:.92rem/1.6 "DM Mono",monospace;white-space:pre-wrap;word-break:break-word;overflow:auto;color:var(--ink)}
+#out .err{color:#e08b7e}#out .dim{color:var(--muted)}
+iframe{flex:1;width:100%;min-height:380px;border:0;background:#fff}
+.note{margin-top:14px;font-size:.8rem;color:var(--muted);line-height:1.6}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.logo strong{display:none}}
+.chalk{margin:4px 0 14px;padding:14px 18px;background:radial-gradient(circle at 20% 0,rgba(255,255,255,.08),transparent 55%),#16201c;border:6px solid #3a2f22;box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 12px 34px rgba(0,0,0,.5);transform:rotate(-.3deg);display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.chalk .tag{font:.72rem "DM Mono",monospace;letter-spacing:.16em;color:var(--chalk)}
+#task{margin:0;flex:1 1 320px;font:1.5rem/1.25 "Patrick Hand",cursive;color:#f1f5ef}
+.hintbtn{background:none;border:1px dashed rgba(232,239,232,.5);color:#cfe0d4;font:.78rem "DM Mono",monospace;padding:8px 12px;cursor:pointer;min-height:40px}
+#hint{flex-basis:100%;margin:4px 0 0;font:.9rem/1.5 "DM Mono",monospace;color:#e8d9a0;white-space:pre-wrap}
+.dots{display:inline-flex;gap:6px;margin-right:12px}.dots i{width:10px;height:10px;border-radius:50%;background:#4a463c}
+.dots i:nth-child(1){background:#c9766b}.dots i:nth-child(2){background:var(--gold)}.dots i:nth-child(3){background:#7fa38a}
+.tools{display:flex;align-items:center;gap:8px}
+.ghost{min-height:40px;padding:8px 12px;background:transparent;border:1px solid var(--line);color:var(--muted);font:.75rem "DM Mono",monospace;cursor:pointer;border-radius:3px}.ghost:hover{border-color:var(--gold);color:var(--ink)}
+#status.ok{color:#7fd6a6}#status.bad{color:#e08b7e}
+#out:empty::before{content:"Press Run (or Ctrl+Enter) and your output appears here.";color:var(--muted)}
+.run:hover{filter:brightness(1.08)}.run:active{transform:translateY(1px)}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><span>SA</span><strong>SUJAL ACADEMY</strong></a>
+  <nav class="links"><a href="index.html">← Back to site</a><a href="portal.html">Student portal</a></nav>
+</header>
+<main>
+  <h1>Code Lab</h1>
+  <p class="sub">Pick a language, change the code, press Run and see what happens. Each example has a small challenge on the chalkboard.</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Language"></div>
+  <div class="chips" id="chips" aria-label="Examples"></div>
+  <aside class="chalk" id="chalk" hidden><span class="tag">TRY THIS</span><p id="task"></p><button class="hintbtn" id="hintBtn" type="button">Show hint</button><p id="hint" hidden></p></aside>
+  <div class="grid">
+    <section class="pane">
+      <div class="bar"><span style="display:flex;align-items:center"><span class="dots"><i></i><i></i><i></i></span><span id="fname">main.py</span></span><span class="tools"><button class="ghost" id="reset" type="button">Reset</button><button class="ghost" id="copy" type="button">Copy</button><button class="run" id="run" type="button">▶ Run</button></span></div>
+      <textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea>
+    </section>
+    <section class="pane">
+      <div class="bar"><span id="outlabel">OUTPUT</span><span id="status">READY</span></div>
+      <pre id="out" aria-live="polite"></pre>
+      <iframe id="prev" title="Preview" sandbox="allow-scripts" hidden></iframe>
+    </section>
+  </div>
+  <p class="note">Tip: Ctrl+Enter runs your code. Python runs inside your browser (the first run downloads about 10 MB). C and Java are compiled by a free online service, so they can be slow or busy. Nothing you write here is saved.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="portal-bg.js"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const LANGS={python:["Python","main.py"],javascript:["JavaScript","script.js"],web:["HTML & CSS","index.html"],c:["C","main.c"],java:["Java","Main.java"]};
+const EX={
+python:[
+["Variables",'name = "Student"\nage = 15\nprint("Hello,", name)\nprint("Next year you will be", age + 1)\n'],
+["Loops",'for i in range(1, 6):\n    print(i, "squared is", i * i)\n'],
+["Functions",'def greet(name):\n    return "Hello, " + name + "!"\n\ndef add(a, b):\n    return a + b\n\nprint(greet("Student"))\nprint(add(3, 4))\n'],
+["Projects",'n = int(input("Which times table? "))\nfor i in range(1, 11):\n    print(n, "x", i, "=", n * i)\n']],
+javascript:[["Hello",'const name = "Student";\nconsole.log("Hello, " + name);\nfor (let i = 1; i <= 3; i++) console.log("Round", i);\n']],
+web:[
+["Tags",'<h1>Hello!</h1>\n<p>This is my <b>first</b> web page.</p>\n'],
+["Links",'<h2>My links</h2>\n<a href="https://www.wikipedia.org" target="_blank">Open Wikipedia</a>\n'],
+["Images",'<h2>An image</h2>\n<img alt="A gold circle" width="120"\n  src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2740%27 fill=%27%23d8bd68%27/%3E%3C/svg%3E">\n'],
+["Forms",'<style>body{font-family:sans-serif}</style>\n<form id="f">\n  <input id="n" placeholder="Your name">\n  <button>Say hello</button>\n</form>\n<p id="msg"></p>\n<script>\n  f.onsubmit = e => { e.preventDefault(); msg.textContent = "Hello, " + n.value + "!"; };\n<\/script>\n']],
+c:[
+["Logic",'#include <stdio.h>\n\nint main() {\n    int x = 7;\n    if (x % 2 == 0) printf("%d is even\\n", x);\n    else printf("%d is odd\\n", x);\n    return 0;\n}\n'],
+["Arrays",'#include <stdio.h>\n\nint main() {\n    int a[5] = {4, 8, 15, 16, 23};\n    int sum = 0;\n    for (int i = 0; i < 5; i++) sum += a[i];\n    printf("Sum = %d\\n", sum);\n    return 0;\n}\n'],
+["Functions",'#include <stdio.h>\n\nint square(int n) {\n    return n * n;\n}\n\nint main() {\n    printf("5 squared is %d\\n", square(5));\n    return 0;\n}\n']],
+java:[["OOP",'public class Main {\n    static class Dog {\n        String name;\n        Dog(String name) { this.name = name; }\n        void bark() { System.out.println(name + " says woof!"); }\n    }\n\n    public static void main(String[] args) {\n        new Dog("Bruno").bark();\n    }\n}\n']]
+};
+const IDS={c:50,java:62};
+const TASKS={
+"python:0":["Change the name, then add a line that prints your favourite number.",'print("My number is", 7)'],
+"python:1":["Make it count up to 10 instead of 5.","range(1, 11) stops just before 11."],
+"python:2":["Write a function multiply(a, b) and print multiply(6, 7).","def multiply(a, b):\n    return a * b"],
+"python:3":["Make the table go up to 12 instead of 10.","Change range(1, 11) to range(1, 13)."],
+"javascript:0":["Print the numbers 1 to 5 with the loop.","Change i <= 3 to i <= 5."],
+"web:0":["Add an <h2> heading and a second paragraph about your favourite subject.","Tags come in pairs: <h2>My heading</h2>"],
+"web:1":["Make the link open your favourite website.","Change the address inside href=\"...\"."],
+"web:2":["Make the circle bigger.","Try width=\"240\"."],
+"web:3":["Also show how many letters the name has.","n.value.length gives the number of letters."],
+"c:0":["Change x to 10 and see which branch runs.","10 % 2 is 0, so 10 is even."],
+"c:1":["Add a sixth number to the array and fix the loop.","Change 5 to 6 in both places: int a[6] and i < 6."],
+"c:2":["Add a function cube(n) and print cube(3).","return n * n * n;"],
+"java:0":["Add a second dog with a different name.",'new Dog("Milo").bark();']
+};
+const CMD={python:"python3 main.py",javascript:"node script.js",c:"gcc main.c && ./a.out",java:"javac Main.java && java Main"};
+let L="python", cur=0, t0=0, lt, pyo=null, jsFrame=null;
+const ed=$("ed"), out=$("out"), prev=$("prev"), runBtn=$("run");
+const setStatus=t=>{const e=$("status");e.textContent=t;e.className=/^DONE/.test(t)?"ok":/ERROR/.test(t)?"bad":"";};
+const put=(t,c)=>{const s=document.createElement("span");if(c)s.className=c;s.textContent=t;out.appendChild(s);out.scrollTop=out.scrollHeight;};
+
+function render(){
+  $("tabs").innerHTML=Object.keys(LANGS).map(k=>`<button class="tab${k===L?" on":""}" data-l="${k}" type="button" role="tab" aria-selected="${k===L}">${LANGS[k][0]}</button>`).join("");
+  $("chips").innerHTML=EX[L].length>1?EX[L].map((e,i)=>`<button class="chip" data-i="${i}" type="button">${e[0]}</button>`).join(""):"";
+  $("fname").textContent=LANGS[L][1];
+  const w=L==="web"; prev.hidden=!w; out.hidden=w; $("outlabel").textContent=w?"PREVIEW":"OUTPUT";
+}
+function showTask(){const t=TASKS[L+":"+cur];$("chalk").hidden=!t;if(!t)return;$("task").textContent=t[0];$("hint").textContent=t[1];$("hint").hidden=true;$("hintBtn").textContent="Show hint";}
+function load(lang,i){L=lang;cur=i||0;render();ed.value=EX[L][cur][1];showTask();out.textContent="";prev.srcdoc=L==="web"?ed.value:"";setStatus("READY");
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",+c.dataset.i===(i||0)));}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b)load(b.dataset.l,0);});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)load(L,+b.dataset.i);});
+
+function fromHash(){
+  const m=location.hash.slice(1).split("/"), n=Math.max(0,(parseInt(m[1],10)||1)-1);
+  if(m[0]==="web") load("web",Math.min(n,3));
+  else if(m[0]==="cj") n===3?load("java",0):load("c",Math.min(n,2));
+  else if(LANGS[m[0]]) load(m[0],Math.min(n,EX[m[0]].length-1));
+  else load("python",0);
+}
+
+async function loadPy(){
+  if(pyo) return pyo;
+  setStatus("LOADING PYTHON…");
+  await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";s.onload=ok;s.onerror=()=>no(new Error("Could not load Python. Check your internet connection."));document.head.appendChild(s);});
+  pyo=await loadPyodide();
+  pyo.setStdout({batched:s=>put(s+"\n")}); pyo.setStderr({batched:s=>put(s+"\n","err")});
+  pyo.setStdin({stdin:()=>{const v=prompt("Your program asks for input:");return v===null?undefined:v+"\n";}});
+  return pyo;
+}
+async function runPy(code){
+  const py=await loadPy(); setStatus("RUNNING…");
+  const g=py.globals.get("dict")();
+  try{await py.runPythonAsync(code,{globals:g});}
+  catch(e){const m=String(e.message||e),i=m.indexOf('File "<exec>"');put(i>=0?m.slice(i):m,"err");}
+  finally{g.destroy();}
+}
+function runJs(code){
+  setStatus("RUNNING…");
+  if(jsFrame) jsFrame.remove();
+  jsFrame=document.createElement("iframe");jsFrame.hidden=true;jsFrame.setAttribute("sandbox","allow-scripts");
+  jsFrame.srcdoc='<script>const send=(k,v)=>parent.postMessage({k,v},"*");console.log=(...a)=>send("o",a.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join(" "));onerror=m=>send("e",String(m));<\/script><script>'+code.replace(/<\/script/gi,"<\\/script")+'<\/script>';
+  document.body.appendChild(jsFrame);
+}
+window.addEventListener("message",e=>{if(!jsFrame||e.source!==jsFrame.contentWindow||!e.data)return;put(e.data.v+"\n",e.data.k==="e"?"err":"");});
+async function runRemote(code){
+  setStatus("COMPILING…");
+  let stdin=""; if(/scanf|Scanner/.test(code)) stdin=prompt("Your program reads input. Type it here (several values: separate with spaces or new lines):")||"";
+  const r=await fetch("https://ce.judge0.com/submissions?base64_encoded=false&wait=true",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({source_code:code,language_id:IDS[L],stdin})});
+  if(!r.ok) throw new Error("The online compiler is busy (error "+r.status+"). Try again in a minute.");
+  const d=await r.json();
+  if(d.compile_output) put(d.compile_output,"err"); if(d.stdout) put(d.stdout); if(d.stderr) put(d.stderr,"err");
+  if(!d.compile_output&&!d.stdout&&!d.stderr) put("("+(d.status?d.status.description:"no output")+")","dim");
+}
+async function run(){
+  runBtn.disabled=true; out.textContent=""; t0=performance.now(); if(L!=="web") put("$ "+CMD[L]+"\n","dim");
+  try{
+    if(L==="web"){prev.srcdoc=ed.value;setStatus("DONE");}
+    else{
+      if(L==="python") await runPy(ed.value); else if(L==="javascript") runJs(ed.value); else await runRemote(ed.value);
+      setStatus("DONE · "+((performance.now()-t0)/1000).toFixed(2)+"s");
+    }
+  }catch(e){put(e instanceof TypeError?"Could not reach the online service. Check your internet connection.":String(e.message||e),"err");setStatus("ERROR");}
+  runBtn.disabled=false;
+}
+runBtn.onclick=run;
+$("reset").onclick=()=>load(L,cur);
+$("copy").onclick=async()=>{const s=$("status"),o=s.textContent;try{await navigator.clipboard.writeText(ed.value);s.textContent="COPIED";}catch(e){ed.select();s.textContent="PRESS CTRL+C";}setTimeout(()=>{s.textContent=o;},1400);};
+$("hintBtn").onclick=()=>{const h=$("hint");h.hidden=!h.hidden;$("hintBtn").textContent=h.hidden?"Show hint":"Hide hint";};
+ed.addEventListener("input",()=>{if(L!=="web")return;clearTimeout(lt);lt=setTimeout(()=>{prev.srcdoc=ed.value;},400);});   // web page updates live as you type
+ed.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run();}
+  else if(e.key==="Tab"){e.preventDefault();const s=ed.selectionStart;ed.setRangeText("    ",s,ed.selectionEnd,"end");}
+});
+addEventListener("hashchange",fromHash); fromHash();
+})();
+</script>
+</body>
+</html>

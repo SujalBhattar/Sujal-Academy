@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sujal Academy | Learn. Understand. Create.</title>
+    <meta name="description"
+        content="Sujal Academy teaches computers and programming: C, Python, HTML and Java. Learn concepts, practise by coding and build real projects.">
+    <meta name="theme-color" content="#11100e">
+    <meta name="author" content="Sujal Bhattar">
+    <meta property="og:title" content="Sujal Academy | Learn. Understand. Create.">
+    <meta property="og:description" content="Computers and programming, taught for understanding.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sujal Academy | Learn. Understand. Create.">
+    <meta name="twitter:description" content="Computers and programming, taught for understanding.">
+    <meta property="og:image:alt" content="Sujal Academy: Learn. Understand. Create.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="world.css">
+</head>
+
+<body>
+
+    <!-- Physics Dual Cursor: Direct Dot + Spring Halo -->
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-halo" id="cursor-halo" aria-hidden="true"></div>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-mark">SA</span>
+            <span class="logo-text"><strong>SUJAL ACADEMY</strong><small>COMPUTERS • PROGRAMMING</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Main">
+            <a href="#about">Method</a>
+            <a href="#subjects">Courses</a>
+            <a href="#classroom">Classroom</a>
+            <a href="#code-lab">Code Lab</a>
+            <a href="#resources" hidden>Resources</a>
+            <a href="#about-sujal">About</a>
+            <a href="#contact">Contact</a><a href="portal.html" class="nav-portal">Student Login</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="sound-toggle-btn" id="soundToggle" aria-label="Toggle sound effects">
+                <span class="sound-icon">🔈</span> <span class="sound-label">SFX OFF</span>
+            </button>
+            <button class="menu-button" aria-label="Open menu" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">✎ WELCOME TO MY CODE CLASS</div>
+                <h1>LEARN.<span>UNDERSTAND.</span> <span class="highlight-select">CREATE.</span></h1>
+                <p class="hero-intro">Hi, I'm <strong>Sujal Bhattar.</strong></p>
+                <p class="hero-description">I teach computers and programming, from your very first line of code to
+                    building
+                    projects of your own.</p>
+                <div class="hero-buttons">
+                    <a href="#subjects" class="btn btn-primary">Enter the Classroom →</a>
+                    <a href="#about-sujal" class="btn btn-secondary">About Sujal</a>
+                    <a href="https://docs.google.com/forms/d/1ZlFkMtj1OWDQSx1eDBkFFPfEPo_1vVDQEsbnfqkTkDI/viewform"
+                        class="btn btn-secondary" target="_blank" rel="noopener">Apply now →</a>
+                </div>
+                <div class="hero-note"><span>✓ Concept-based</span><span>✓ Friendly</span><span>✓
+                        Interactive</span><span>✓ Fun</span></div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="notebook">
+                    <div class="notebook-binding"><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="notebook-page">
+                        <div class="page-date">30 / 09 / 26</div>
+                        <div class="page-line"></div>
+
+                        <div class="notebook-row">
+                            <div class="equation equation-one">x = 5 + 3</div>
+                            <span class="hand-note note-one">← a variable!</span>
+                        </div>
+
+                        <div class="notebook-row">
+                            <div class="equation equation-two">print(x)</div>
+                            <span class="hand-note note-two">shows 8 ✎</span>
+                        </div>
+
+                        <div class="notebook-code-wrapper">
+                            <span class="hand-note note-three">try it yourself ↓</span>
+                            <div class="code-snippet"><span class="code-tag">&lt;h1&gt;</span>Hello<span
+                                    class="code-tag">&lt;/h1&gt;</span><br><span class="code-keyword">for</span> <span
+                                    class="code-variable">student</span> <span class="code-keyword">in</span> <span
+                                    class="code-variable">classroom</span>:<br>&nbsp;&nbsp;&nbsp;&nbsp;<span
+                                    class="code-variable">learn</span>()<br>&nbsp;&nbsp;&nbsp;&nbsp;<span
+                                    class="code-variable">practice</span>()</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-strip">
+                <span>BEGINNER → ADVANCED</span>
+                <span>C • PYTHON • HTML • JAVA</span>
+                <span>LEARN BY BUILDING</span>
+                <span>CODE EVERY CLASS</span>
+            </div>
+        </section>
+
+        <section class="philosophy" id="about">
+            <div class="section-heading">
+                <span class="section-number">01 / THE WAY WE LEARN</span>
+                <h2>A classroom built around <span>understanding.</span></h2>
+                <p>Learning isn't about memorising everything before an exam. It's about understanding why something
+                    works, practising it, and eventually using that knowledge to create something of your own.</p>
+            </div>
+            <div class="learning-path">
+                <article class="learning-card">
+                    <div class="card-number">01</div>
+                    <div class="card-icon">?</div>
+                    <h3>CONCEPTS</h3>
+                    <p>First, understand the idea. We ask the questions that make the topic actually make sense.</p>
+                    <span class="card-question">“Why does it work?”</span>
+                </article>
+                <div class="path-arrow" aria-hidden="true">→</div>
+                <article class="learning-card">
+                    <div class="card-number">02</div>
+                    <div class="card-icon">✎</div>
+                    <h3>PRACTICE</h3>
+                    <p>Then put the concept to work with examples, exercises, problems and experiments.</p><span
+                        class="card-question">“Try it yourself.”</span>
+                </article>
+                <div class="path-arrow" aria-hidden="true">→</div>
+                <article class="learning-card">
+                    <div class="card-number">03</div>
+                    <div class="card-icon">+</div>
+                    <h3>CREATE</h3>
+                    <p>Finally, use what you've learned to solve problems, build projects and create something new.</p>
+                    <span class="card-question">“Now make something.”</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="subjects" id="subjects">
+            <div class="section-heading">
+                <span class="section-number">02 / WHAT I TEACH</span>
+                <h2>What you'll <span>learn.</span></h2>
+                <p>Four languages, one classroom. Learn the fundamentals, practise by coding, and build things that
+                    actually run.</p>
+            </div>
+            <div class="subject-grid">
+                <article class="subject-card mathematics-card">
+                    <div class="subject-top"><span class="subject-number">01</span><span
+                            class="subject-label">PYTHON</span></div>
+                    <div class="subject-symbol" aria-hidden="true">{ }</div>
+                    <h3>Python</h3>
+                    <p class="subject-level">Your first language</p>
+                    <div class="subject-topics">
+                        <a href="compiler.html#python/1">Variables</a><a href="compiler.html#python/2">Loops</a><a
+                            href="compiler.html#python/3">Functions</a><a href="compiler.html#python/4">Projects</a>
+                    </div>
+                    <a href="compiler.html#python" class="subject-link">Code in Python →</a>
+                </article>
+                <article class="subject-card science-card">
+                    <div class="subject-top"><span class="subject-number">02</span><span class="subject-label">WEB •
+                            HTML</span></div>
+                    <div class="subject-symbol" aria-hidden="true">&lt;/&gt;</div>
+                    <h3>Web &amp; HTML</h3>
+                    <p class="subject-level">Build for the browser</p>
+                    <div class="subject-topics"><a href="compiler.html#web/1">Tags</a><a
+                            href="compiler.html#web/2">Links</a><a href="compiler.html#web/3">Images</a><a
+                            href="compiler.html#web/4">Forms</a>
+                    </div>
+                    <a href="compiler.html#web" class="subject-link">Code Web &amp; HTML →</a>
+                </article>
+                <article class="subject-card programming-card">
+                    <div class="subject-top"><span class="subject-number">03</span><span class="subject-label">C •
+                            JAVA</span></div>
+                    <div class="subject-symbol" aria-hidden="true">#</div>
+                    <h3>C &amp; Java</h3>
+                    <p class="subject-level">Logic &amp; structure</p>
+                    <div class="subject-topics">
+                        <a href="compiler.html#cj/1">Logic</a><a href="compiler.html#cj/2">Arrays</a><a
+                            href="compiler.html#cj/3">Functions</a><a href="compiler.html#cj/4">OOP</a>
+                    </div>
+                    <a href="compiler.html#cj" class="subject-link">Code C &amp; Java →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- CLASSROOM (CHALKBOARD WITH DRAWABLE SCRATCHPAD) -->
+        <section class="classroom" id="classroom">
+            <div class="section-heading classroom-heading">
+                <span class="section-number">03 / INSIDE THE CLASSROOM</span>
+                <h2>This is where <span>ideas come alive.</span></h2>
+                <p>A classroom isn't just a place to write answers. It's where we question things, draw connections,
+                    experiment with ideas and figure out how code really works.</p>
+            </div>
+            <div class="chalkboard-wrapper">
+                <div class="chalkboard" id="chalkboardContainer">
+                    <canvas class="chalkboard-canvas" id="chalkCanvas"></canvas>
+
+                    <div class="chalkboard-header">
+                        <span>SUJAL'S CLASSROOM &bull; LESSON 03</span>
+                        <div class="chalk-tools">
+                            <span class="chalk-hint">✎ Scribble on board</span>
+                            <button class="chalk-clear-btn" id="clearChalkBtn" title="Clean slate">Wipe Board
+                                🧽</button>
+                        </div>
+                    </div>
+
+                    <div class="chalk-content">
+                        <div class="chalk-small">TODAY'S QUESTION:</div>
+                        <h3>Why does a<br>loop <span>repeat?</span></h3>
+
+                        <pre class="chalk-code" aria-hidden="true">for i in range(3):
+    print(i)
+
+# prints: 0  1  2</pre>
+
+                        <div class="chalk-explanation">
+                            <span class="chalk-arrow">↓</span>
+                            <p>A loop repeats the same steps until a condition tells it to stop.</p>
+                        </div>
+
+                        <div class="chalk-formula"><span>3 rounds →</span><strong>0, 1, 2</strong></div>
+                        <div class="chalk-note">Don't just remember it. <span>Understand why.</span></div>
+                    </div>
+                    <div class="chalkboard-footer">
+                        <span>PROGRAMMING</span>
+                        <span>LOOPS • LOGIC • OUTPUT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE EXECUTABLE CODE LAB -->
+        <section class="code-lab" id="code-lab">
+            <div class="section-heading">
+                <span class="section-number">04 / THE CODE LAB</span>
+                <h2>Don't just learn code. <span>Build with it.</span></h2>
+                <p>Programming becomes intuitive when you see logic turn into output. Type a name and run the code
+                    below.</p>
+            </div>
+            <div class="code-lab-layout">
+                <div class="code-lab-intro">
+                    <div class="code-sticker" aria-hidden="true">&lt;/&gt;</div>
+                    <h3>From your<br>first line of code<br>to your first project.</h3>
+                    <p>Change your name in the input box, execute the script, and observe how loops and variables
+                        execute in real time.</p>
+                    <div class="code-topics"><span>C</span><span>Python</span><span>HTML</span><span>Java</span></div>
+                </div>
+                <div class="code-editor">
+                    <div class="editor-top">
+                        <div class="editor-dots"><span></span><span></span><span></span></div>
+                        <span class="editor-file">first_program.py</span>
+                        <div class="editor-actions">
+                            <input type="text" id="studentNameInput" class="code-name-input" value="Sujal"
+                                placeholder="Your name" maxlength="15" title="Type your name to pass as variable">
+                            <button class="run-code-btn" id="runCodeBtn">▶ Run Code</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="code-line"><span class="line-number">01</span><span class="code-content"><span
+                                    class="code-variable">name</span> <span class="code-symbol">=</span> <span
+                                    class="code-string" id="codeVarDisplay">"Sujal"</span></span></div>
+                        <div class="code-line"><span class="line-number">02</span><span class="code-content"><span
+                                    class="code-function">print</span><span class="code-symbol">(</span><span
+                                    class="code-string">"Hello, "</span> <span class="code-symbol">+</span> <span
+                                    class="code-variable">name</span><span class="code-symbol">)</span></span></div>
+                        <div class="code-line"><span class="line-number">03</span><span class="code-content"></span>
+                        </div>
+                        <div class="code-line"><span class="line-number">04</span><span class="code-content"><span
+                                    class="code-comment"># compute sequence output</span></span></div>
+                        <div class="code-line"><span class="line-number">05</span><span class="code-content"><span
+                                    class="code-keyword">for</span> <span class="code-variable">i</span> <span
+                                    class="code-keyword">in</span> <span class="code-function">range</span><span
+                                    class="code-symbol">(</span><span class="code-number">5</span><span
+                                    class="code-symbol">):</span></span></div>
+                        <div class="code-line"><span class="line-number">06</span><span class="code-content"><span
+                                    class="code-indent"> </span><span class="code-function">print</span><span
+                                    class="code-symbol">(</span><span class="code-variable">i</span><span
+                                    class="code-symbol">)</span></span></div>
+                        <div class="code-line"><span class="line-number">07</span><span class="code-content"></span>
+                        </div>
+                        <div class="code-line"><span class="line-number">08</span><span class="code-content"><span
+                                    class="cursor"></span></span></div>
+                    </div>
+                    <div class="editor-output">
+                        <div class="output-top-bar">
+                            <span class="output-label">TERMINAL STDOUT</span>
+                            <span class="output-status" id="execStatus">IDLE</span>
+                        </div>
+                        <div class="output-text" id="terminalOutput">Hello, Sujal<br>0<br>1<br>2<br>3<br>4</div>
+                    </div>
+                </div>
+            </div>
+            <div class="code-lab-note"><span>01</span> Learn the syntax <span>→</span> Understand the logic
+                <span>→</span> Build something
+            </div>
+        </section>
+
+        <!-- Resources hidden until real material is ready. To bring it back: delete the three "hidden" words
+             (this section, plus the Resources links in the top menu and footer) and renumber About to 06 and Contact to 07. -->
+        <section class="resources" id="resources" hidden>
+            <div class="section-heading">
+                <span class="section-number">05 / LEARNING MATERIAL</span>
+                <h2>Things to help you <span>learn better.</span></h2>
+                <p>Learning doesn't stop when the class ends. Use notes, exercises, quizzes and projects to keep
+                    exploring.</p>
+            </div>
+            <div class="resources-grid">
+                <article class="resource-card">
+                    <div class="resource-number">01</div>
+                    <div class="resource-icon">✎</div>
+                    <h3>NOTES</h3>
+                    <p>Clear explanations and revision material for the topics we're learning.</p><span
+                        class="resource-status">COMING SOON</span>
+                </article>
+                <article class="resource-card">
+                    <div class="resource-number">02</div>
+                    <div class="resource-icon">?</div>
+                    <h3>EXERCISES</h3>
+                    <p>Problems designed to turn understanding into actual skill.</p><span
+                        class="resource-status">COMING SOON</span>
+                </article>
+                <article class="resource-card">
+                    <div class="resource-number">03</div>
+                    <div class="resource-icon">✓</div>
+                    <h3>QUIZZES</h3>
+                    <p>Quick challenges to test what you know and find what needs more practice.</p><span
+                        class="resource-status">COMING SOON</span>
+                </article>
+                <article class="resource-card">
+                    <div class="resource-number">04</div>
+                    <div class="resource-icon">+</div>
+                    <h3>PROJECTS</h3>
+                    <p>Build things with what you've learned, especially in programming.</p><span
+                        class="resource-status">COMING SOON</span>
+                </article>
+            </div>
+            <div class="resources-bottom-note"><span>MORE MATERIAL</span>
+                <div class="resource-line"></div><span>BEING BUILT</span>
+            </div>
+        </section>
+
+        <section class="about-sujal" id="about-sujal">
+            <div class="about-layout">
+                <div class="teacher-notebook">
+                    <div class="notebook-top"><span>TEACHER'S NOTES</span><span>06 / 09 / 26</span></div>
+                    <div class="teacher-page">
+                        <div class="handwritten-small">hello, I'm...</div>
+                        <h2>Sujal<br>Bhattar.</h2>
+                        <div class="underline"></div>
+                        <p class="teacher-role">Computers • Programming</p>
+                        <div class="teacher-doodle" aria-hidden="true">{ } &nbsp; + &nbsp; # &nbsp; → &nbsp; &lt;/&gt;
+                        </div>
+                        <div class="teacher-note"><span>Note:</span> Curiosity is encouraged here.</div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-number">05 / ABOUT THE TEACHER</span>
+                    <h2>Teaching isn't about having all the answers.</h2>
+                    <p>It's about helping someone become confident enough to find those answers themselves.</p>
+                    <p>I teach computers and programming, from your very first line of code to building your own
+                        projects,
+                        using C, Python, HTML and Java.</p>
+                    <div class="about-values">
+                        <div class="about-value"><span class="value-number">01</span>
+                            <div>
+                                <h3>ASK WHY</h3>
+                                <p>Understanding comes before memorising.</p>
+                            </div>
+                        </div>
+                        <div class="about-value"><span class="value-number">02</span>
+                            <div>
+                                <h3>TRY THINGS</h3>
+                                <p>Mistakes are part of learning.</p>
+                            </div>
+                        </div>
+                        <div class="about-value"><span class="value-number">03</span>
+                            <div>
+                                <h3>BUILD</h3>
+                                <p>Knowledge becomes powerful when you use it.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="contact-paper">
+                <div class="contact-top"><span>06 / LAST PAGE</span><span>SUJAL ACADEMY</span></div>
+                <div class="contact-content">
+                    <span class="contact-eyebrow">✎ READY TO START?</span>
+                    <h2>Let's learn <span>something.</span></h2>
+                    <p>Whether you're trying to understand a difficult topic, preparing for an exam, or writing your
+                        first program, there's always something new to explore.</p>
+                    <div class="contact-actions">
+                        <a href="mailto:sbhattar688@gmail.com" class="contact-button">Get in touch →</a>
+                        <a href="#" class="contact-button wa-button" id="waLink" target="_blank" rel="noopener"
+                            hidden>Message on WhatsApp →</a>
+                    </div>
+                    <p class="apply-line">Want to join my classes? <a
+                            href="https://docs.google.com/forms/d/1ZlFkMtj1OWDQSx1eDBkFFPfEPo_1vVDQEsbnfqkTkDI/viewform"
+                            target="_blank" rel="noopener">Apply here →</a></p>
+                    <p class="apply-line apply-note">Batch timings and fees are shared once you apply. Your details are
+                        used only to contact you about classes.</p>
+                    <div class="contact-details"><span>C</span><span>PYTHON</span><span>HTML</span><span>JAVA</span>
+                    </div>
+                </div>
+                <div class="contact-hand-note">See you in class. ✎</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="#" class="logo footer-logo">
+                    <span class="logo-mark">SA</span>
+                    <span class="logo-text"><strong>SUJAL ACADEMY</strong><small>COMPUTERS • PROGRAMMING</small></span>
+                </a>
+                <p class="footer-tagline">Learn. Understand. Create.</p>
+                <span class="footer-note">keep asking why. ✎</span>
+            </div>
+            <div class="footer-links">
+                <span class="footer-heading">EXPLORE</span>
+                <a href="#about">Method</a><a href="#subjects">Courses</a><a href="#classroom">Classroom</a><a
+                    href="#code-lab">Code Lab</a><a href="#resources" hidden>Resources</a><a
+                    href="#about-sujal">About</a><a href="#contact">Contact</a>
+            </div>
+            <div class="footer-subjects">
+                <span class="footer-heading">THE CLASSROOM</span>
+                <span>PYTHON</span><span>WEB • HTML</span><span>C • JAVA</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Sujal Academy</span>
+            <span class="footer-bottom-note">Made with curiosity &lt;/&gt;</span>
+            <a href="#" class="back-to-top">↑ BACK TO TOP</a>
+        </div>
+    </footer>
+
+    <!-- 3D SCROLL-REACTIVE CORNER NOTEBOOK -->
+    <div class="corner-book-station" id="cornerBookStation" role="button" tabindex="0" aria-haspopup="dialog"
+        aria-label="Open study notebook" title="Click to inspect study notes">
+        <div class="corner-book-indicator" id="cornerBookIndicator">Notebook Closed 📖</div>
+        <div class="corner-book-viewport">
+            <div class="corner-book" id="cornerBook">
+                <div class="cb-cover cb-cover-back"></div>
+
+                <div class="cb-leaf cb-leaf-static">
+                    <div class="cb-page cb-page-right cb-page-finish">
+                        <div class="cb-content">
+                            <span class="cb-tag">04 • COMPLETE</span>
+                            <h5>All Caught Up!</h5>
+                            <div class="cb-stamp">CLASS<br>DISMISSED</div>
+                            <p class="cb-snip">You've reached the end of the notes.</p>
+                            <span class="cb-footer-note">Ready to learn? ✎</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cb-flipper" id="cbLeaf3">
+                    <div class="cb-page cb-page-front">
+                        <div class="cb-content">
+                            <span class="cb-tag">03 • C &amp; JAVA</span>
+                            <h5>Logic &amp; Types</h5>
+                            <p class="cb-code-line">&gt; c / java</p>
+                            <p class="cb-code-line">if (ready) {</p>
+                            <p class="cb-code-line">&nbsp;&nbsp;build();</p>
+                            <span class="cb-footer-note">&lt;/&gt; build!</span>
+                        </div>
+                    </div>
+                    <div class="cb-page cb-page-back">
+                        <div class="cb-content">
+                            <span class="cb-tag">OUTPUT</span>
+                            <h5>Success!</h5>
+                            <p class="cb-snip">Hello, Student<br>0 1 2 3 4</p>
+                            <span class="cb-footer-note">✓ works</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cb-flipper" id="cbLeaf2">
+                    <div class="cb-page cb-page-front">
+                        <div class="cb-content">
+                            <span class="cb-tag">02 • WEB</span>
+                            <h5>HTML Basics</h5>
+                            <div class="cb-math">&lt;h1&gt;</div>
+                            <p class="cb-snip">Tags describe a page.</p>
+                            <span class="cb-footer-note">browser →</span>
+                        </div>
+                    </div>
+                    <div class="cb-page cb-page-back">
+                        <div class="cb-content">
+                            <span class="cb-tag">BROWSER</span>
+                            <h5>Render</h5>
+                            <p class="cb-snip">Big heading!</p>
+                            <span class="cb-footer-note">✓ understood</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cb-flipper" id="cbLeaf1">
+                    <div class="cb-page cb-page-front">
+                        <div class="cb-content">
+                            <span class="cb-tag">01 • PYTHON</span>
+                            <h5>Variables</h5>
+                            <div class="cb-math">x = 5</div>
+                            <p class="cb-snip">A name for a value.</p>
+                            <span class="cb-footer-note">python ✎</span>
+                        </div>
+                    </div>
+                    <div class="cb-page cb-page-back">
+                        <div class="cb-content">
+                            <span class="cb-tag">LOOPS</span>
+                            <h5>For loop</h5>
+                            <div class="cb-math">for i</div>
+                            <span class="cb-footer-note">↻ repeat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cb-cover cb-cover-front" id="cbCoverFront">
+                    <div class="cb-cover-face cb-cover-outside">
+                        <div class="cb-emboss-border"></div>
+                        <div class="cb-monogram">SA</div>
+                        <div class="cb-gold-title">SUJAL<br>ACADEMY</div>
+                        <div class="cb-gold-sub">CLASSROOM NOTEBOOK</div>
+                        <div class="cb-clasps"></div>
+                    </div>
+                    <div class="cb-cover-face cb-cover-inside">
+                        <div class="cb-endpaper">
+                            <span>Sujal Academy • Notes</span>
+                            <small>Scroll to flip pages ↓</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cb-spine">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL NOTEBOOK INSPECTION SPREAD -->
+    <div class="notebook-modal-backdrop" id="notebookModal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-label="Study Notebook Spread">
+        <div class="modal-dialog">
+            <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Notebook">&times;</button>
+            <div class="modal-notebook-spread">
+                <div class="spread-spine"></div>
+                <div class="spread-page spread-page-left">
+                    <div class="spread-header">
+                        <span>PAGE 08 &bull; PYTHON BASICS</span>
+                        <span>SUJAL ACADEMY</span>
+                    </div>
+                    <div class="spread-body">
+                        <h4>Variables &amp; Loops</h4>
+                        <div class="spread-eq">x = 5</div>
+                        <p class="spread-hand">A variable is a name that points to a value.</p>
+                        <div class="spread-notes-box">
+                            <strong>Core Observation:</strong>
+                            <p>Never copy code you can't explain. Change one line, run it, and watch what changes.</p>
+                        </div>
+                        <div class="spread-doodle">{ } &nbsp; &bull; &nbsp; # &nbsp; &bull; &nbsp; ( )</div>
+                    </div>
+                </div>
+                <div class="spread-page spread-page-right">
+                    <div class="spread-header">
+                        <span>PAGE 09 &bull; PROBLEM SOLVING</span>
+                        <span>30 / 09 / 2026</span>
+                    </div>
+                    <div class="spread-body">
+                        <h4>Factorial in Python</h4>
+                        <div class="spread-eq">5! = 5 &times; 4 &times; 3 &times; 2 &times; 1</div>
+                        <pre class="spread-code"><span class="sc-kw">def</span> <span class="sc-fn">factorial</span>(n):
+    result = <span class="sc-num">1</span>
+    <span class="sc-kw">for</span> i <span class="sc-kw">in</span> <span class="sc-fn">range</span>(<span class="sc-num">1</span>, n + <span class="sc-num">1</span>):
+        result *= i
+    <span class="sc-kw">return</span> result
+
+<span class="sc-fn">print</span>(<span class="sc-str">f"5! = {factorial(5)}"</span>)</pre>
+                        <p class="spread-hand">&rarr; Break a big problem into small, repeatable steps.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-bottom-hint">Press <strong>ESC</strong> or tap anywhere outside to close notebook</div>
+        </div>
+    </div>
+
+    <div id="spark-layer" aria-hidden="true"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="world.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

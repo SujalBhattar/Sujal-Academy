@@ -1,0 +1,35 @@
+/* Pageless 3D world: the canvas is the whole site, sections float over it */
+#world{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block}
+body{background:#0c0b09}
+main,.site-footer{position:relative;z-index:1}
+main>section,.site-footer{background:transparent!important;border-top:none!important}
+main>section::before,main>section::after{display:none}
+.navbar{background:rgba(12,11,9,.45)}
+.learning-card,.subject-card,.resource-card,.code-editor,.contact-paper{backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
+.learning-card,.resource-card{background:rgba(24,24,21,.55)}
+.section-heading h2,.section-heading p,.hero-description,.hero-intro{text-shadow:0 2px 24px rgba(8,8,7,.9)}
+/* soft fade between zones so nothing feels like a new page */
+main>section{padding-top:clamp(70px,10vh,140px)}
+/* cards breathe (uses `translate`, so tilt/reveal transforms are untouched) */
+@keyframes breathe{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.learning-card,.subject-card,.resource-card{animation:breathe 7s ease-in-out infinite}
+.subject-card:nth-child(2),.resource-card:nth-child(even){animation-delay:-2.3s}
+.subject-card:nth-child(3),.resource-card:nth-child(3){animation-delay:-4.6s}
+#worldProgress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#d8bd68,#b7c9bd);z-index:150;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.learning-card,.subject-card,.resource-card{animation:none}}
+/* headline stays crisp: no glow on the outlined words or the gold CREATE. block */
+.hero h1,.hero h1 span{text-shadow:none}
+/* remove the full-screen scanline film: it dirtied the gold block */
+body::before{display:none}
+[hidden]{display:none!important}
+.nav-links a.nav-portal{color:var(--gold)}
+
+
+/* phones: the breathing animation + heavy blur on many cards is the main cause of jank */
+@media (max-width:800px),(hover:none){
+    .learning-card,.subject-card,.resource-card{animation:none}
+    .learning-card,.subject-card,.resource-card,.code-editor,.contact-paper{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+}
+
+/* course cards stay perfectly still (no tilt, no lift, no floating) so the links are easy to click */
+.subject-card,.subject-card:hover,.subject-card.tilt,.subject-card.tilt:hover{transform:rotate(var(--r,0deg))!important;translate:none!important;animation:none!important}

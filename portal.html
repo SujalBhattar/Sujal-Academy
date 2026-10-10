@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#11100e">
+    <title>Student Portal | Sujal Academy</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="portal.css">
+</head>
+
+<body>
+    <header class="p-nav">
+        <a class="p-logo" href="index.html"><span>SA</span><strong>SUJAL ACADEMY</strong></a>
+        <div class="p-nav-right">
+            <a href="index.html" class="p-link">← Back to site</a>
+            <button id="logoutBtn" class="p-btn p-ghost" hidden>Log out</button>
+        </div>
+    </header>
+
+    <main class="p-main">
+        <p id="msg" class="p-msg" role="status" hidden></p>
+
+        <section id="setup" class="p-card p-paper p-narrow" hidden>
+            <span class="p-eyebrow">✎ STUDENT PORTAL</span>
+            <h1>Opening soon</h1>
+            <p class="p-muted">The student portal is being set up. Please check back shortly.</p>
+        </section>
+
+        <section id="recover" class="p-card p-paper p-narrow" hidden>
+            <span class="p-eyebrow">✎ NEW PASSWORD</span>
+            <h1>Choose a new password</h1>
+            <p class="p-muted">Pick something you will remember. At least 6 characters.</p>
+            <form id="recoverForm" class="p-form">
+                <label>New password<input id="newPass" type="password" minlength="6" autocomplete="new-password"
+                        required></label>
+                <label>Type it again<input id="newPass2" type="password" minlength="6" autocomplete="new-password"
+                        required></label>
+                <button class="p-btn" type="submit">Save password →</button>
+                <button id="recoverCancel" class="p-textbtn" type="button">Cancel</button>
+            </form>
+        </section>
+
+        <div id="landing" class="p-landing" hidden>
+            <div class="p-pitch">
+                <span class="p-eyebrow">✎ STUDENT PORTAL</span>
+                <h1>Your classroom,<br><em>always open.</em></h1>
+                <p class="p-sub">Notes, progress and projects, saved for you.</p>
+                <div class="p-term" aria-hidden="true">
+                    <div class="p-term-top"><i></i><i></i><i></i><span>first_program.py</span></div>
+                    <pre id="termBody" class="p-term-body"></pre>
+                </div>
+                <ul class="p-perks">
+                    <li><b>{ }</b><span>All your notes in one place</span></li>
+                    <li><b>✓</b><span>Tick topics off as you finish</span></li>
+                    <li><b>↻</b><span>Pick up exactly where you stopped</span></li>
+                </ul>
+            </div>
+            <section id="auth" class="p-card p-paper p-narrow">
+                <span class="p-eyebrow">✎ LOG IN OR SIGN UP</span>
+                <h1>Welcome back</h1>
+                <p class="p-muted">Log in to see your notes and pick up where you left off.</p>
+                <div class="p-tabs">
+                    <button id="tabLogin" class="is-on" type="button">Log in</button>
+                    <button id="tabSignup" type="button">Sign up</button>
+                </div>
+                <form id="loginForm" class="p-form">
+                    <label>Email<input id="loginEmail" type="email" autocomplete="email" required></label>
+                    <label>Password<input id="loginPass" type="password" autocomplete="current-password"
+                            required></label>
+                    <button class="p-btn" type="submit">Log in →</button>
+                    <button id="forgotBtn" class="p-textbtn" type="button">Forgot password?</button>
+                </form>
+                <form id="signupForm" class="p-form" hidden>
+                    <label>Student's name<input id="signName" type="text" maxlength="60" autocomplete="name"
+                            required></label>
+                    <label>Email<input id="signEmail" type="email" autocomplete="email" required></label>
+                    <label>Password (at least 6 characters)<input id="signPass" type="password" minlength="6"
+                            autocomplete="new-password" required></label>
+                    <button class="p-btn" type="submit">Create account →</button>
+                </form>
+            </section>
+        </div>
+
+        <section id="app" hidden>
+            <div class="p-hello">
+                <span class="p-eyebrow">✎ STUDENT PORTAL</span>
+                <h1 id="hello">Hi!</h1>
+                <p class="p-sub">Pick up right where you left off.</p>
+            </div>
+
+            <div class="p-resume" id="resume">
+                <div><span class="p-eyebrow">YOU'RE CURRENTLY ON</span>
+                    <p id="resumeText" class="p-hand"></p>
+                </div>
+                <button id="resumeBtn" class="p-btn" type="button" hidden>Continue →</button>
+            </div>
+
+            <div class="p-resume" id="nextUp" hidden>
+                <div><span class="p-eyebrow">NEXT UP</span>
+                    <p id="nextText" class="p-hand"></p>
+                </div>
+                <button id="nextBtn" class="p-btn" type="button" hidden>Open note →</button>
+            </div>
+
+            <div class="p-grid">
+                <article class="p-card p-paper">
+                    <h2>What I'm studying</h2>
+                    <form id="studyForm" class="p-form">
+                        <label>Language<select id="studyCourse"></select></label>
+                        <label>Current topic<input id="studyTopic" type="text" maxlength="80" list="topicList"
+                                placeholder="e.g. Loops"></label>
+                        <datalist id="topicList"></datalist>
+                        <button class="p-btn" type="submit">Save</button>
+                    </form>
+                </article>
+                <article class="p-card p-chalk">
+                    <h2>MY PROGRESS</h2>
+                    <div class="p-bar" aria-hidden="true"><i id="barFill"></i></div>
+                    <p id="progressText" class="p-big"></p>
+                    <p id="streakText" class="p-muted"></p>
+                    <p id="lastOpened" class="p-muted"></p>
+                </article>
+            </div>
+
+            <section id="adminPanel" class="p-card p-paper" hidden>
+                <h2>Teacher: upload notes</h2>
+                <form id="uploadForm" class="p-form p-row">
+                    <label>Title<input id="upTitle" type="text" maxlength="90" required></label>
+                    <label>Language<select id="upCourse"></select></label>
+                    <label class="p-wide">Short description (optional)<input id="upDesc" type="text"
+                            maxlength="160"></label>
+                    <label class="p-wide">File (PDF, image, doc… up to 25 MB)<input id="upFile" type="file"
+                            required></label>
+                    <button id="upBtn" class="p-btn" type="submit">Upload</button>
+                </form>
+            </section>
+
+            <section id="studentsPanel" class="p-card p-chalk" hidden>
+                <h2>MY STUDENTS</h2>
+                <div id="studentsList"></div>
+            </section>
+
+            <section>
+                <h2 class="p-h2">Notes &amp; material</h2>
+                <p class="p-muted">Tick a note when you finish it. Your progress is saved.</p>
+                <div id="courseFilter" class="p-chips" role="group" aria-label="Filter by language"></div>
+                <div id="notesList"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="portal-bg.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="portal.js"></script>
+</body>
+
+</html>

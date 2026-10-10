@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Learn · Sujal Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #11100e;
+            --panel: #181815;
+            --line: rgba(255, 255, 255, .1);
+            --ink: #eee9d8;
+            --mut: #a09d92;
+            --gold: #d8bd68;
+            --code: #0c0c0b
+        }
+
+        #world {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100lvh;
+            z-index: 0;
+            pointer-events: none
+        }
+
+        header,
+        .layout {
+            position: relative;
+            z-index: 2
+        }
+
+        article {
+            background: rgba(17, 16, 14, .78);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--line);
+            padding: 28px
+        }
+
+        @media(max-width:800px) {
+            article {
+                padding: 18px
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.7 Inter, system-ui, sans-serif
+        }
+
+        .mono,
+        code,
+        pre,
+        .tab,
+        .lesson-link,
+        .tag {
+            font-family: "DM Mono", ui-monospace, monospace
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: rgba(17, 16, 14, .85);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .top {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-right: auto
+        }
+
+        .sa {
+            width: 34px;
+            height: 34px;
+            background: var(--ink);
+            color: #111;
+            display: grid;
+            place-items: center;
+            font: 700 .85rem "DM Mono", ui-monospace, monospace
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .tab {
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--mut);
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: .85rem
+        }
+
+        .tab[aria-selected=true] {
+            color: #111;
+            background: var(--gold);
+            border-color: var(--gold)
+        }
+
+        .bar {
+            height: 3px;
+            background: var(--line)
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--gold);
+            transition: width .3s
+        }
+
+        .layout {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 20px 80px;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 40px
+        }
+
+        @media(max-width:800px) {
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 20px
+            }
+        }
+
+        aside h2 {
+            font-size: .8rem;
+            color: var(--mut);
+            margin: 0 0 12px;
+            font-weight: 400
+        }
+
+        .lesson-link {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: 1px solid transparent;
+            color: var(--mut);
+            padding: 10px 12px;
+            cursor: pointer;
+            font-size: .9rem
+        }
+
+        .lesson-link:hover {
+            border-color: var(--line);
+            color: var(--ink)
+        }
+
+        .lesson-link[aria-current=true] {
+            border-color: var(--gold);
+            color: var(--gold)
+        }
+
+        .lesson-link b {
+            margin-left: auto;
+            font-weight: 400;
+            color: var(--gold);
+            opacity: 0
+        }
+
+        .lesson-link.done b {
+            opacity: 1
+        }
+
+        @media(max-width:800px) {
+            aside nav {
+                display: flex;
+                gap: 6px;
+                overflow-x: auto
+            }
+
+            .lesson-link {
+                white-space: nowrap;
+                width: auto
+            }
+        }
+
+        article h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.1;
+            margin: 0 0 8px;
+            letter-spacing: -.03em;
+            font-weight: 800
+        }
+
+        .tag {
+            color: var(--gold);
+            font-size: .8rem
+        }
+
+        .lead {
+            color: var(--mut);
+            max-width: 60ch
+        }
+
+        h3 {
+            font-size: 1rem;
+            margin: 32px 0 10px;
+            color: var(--gold);
+            font-family: "DM Mono", ui-monospace, monospace;
+            font-weight: 400
+        }
+
+        .code {
+            position: relative;
+            background: var(--code);
+            border: 1px solid var(--line);
+            margin: 0 0 12px
+        }
+
+        .code .lang {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 12px;
+            border-bottom: 1px solid var(--line);
+            font: .75rem "DM Mono", ui-monospace, monospace;
+            color: var(--mut)
+        }
+
+        .code button {
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--mut);
+            cursor: pointer;
+            font: .75rem "DM Mono", ui-monospace, monospace;
+            padding: 3px 8px
+        }
+
+        .code button:hover {
+            color: var(--gold);
+            border-color: var(--gold)
+        }
+
+        pre {
+            margin: 0;
+            padding: 14px 16px;
+            overflow: auto;
+            font-size: .88rem;
+            line-height: 1.6
+        }
+
+        .out {
+            border-left: 3px solid var(--gold);
+            background: var(--panel);
+            padding: 10px 14px;
+            font: .88rem "DM Mono", ui-monospace, monospace;
+            white-space: pre-wrap;
+            margin: 0 0 12px
+        }
+
+        .out::before {
+            content: "Output";
+            display: block;
+            color: var(--mut);
+            font-size: .72rem;
+            margin-bottom: 4px
+        }
+
+        .try {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 16px
+        }
+
+        .try p {
+            margin: 0 0 8px
+        }
+
+        .lab {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        @media(max-width:800px) {
+            .lab {
+                grid-template-columns: 1fr
+            }
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            background: var(--code);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            padding: 12px;
+            font: .88rem/1.5 "DM Mono", ui-monospace, monospace;
+            resize: vertical
+        }
+
+        iframe {
+            width: 100%;
+            min-height: 200px;
+            border: 1px solid var(--line);
+            background: #fff
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 40px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--ink);
+            padding: 11px 18px;
+            cursor: pointer;
+            font: .9rem "DM Mono", ui-monospace, monospace;
+            text-decoration: none
+        }
+
+        .btn:hover {
+            border-color: var(--gold);
+            color: var(--gold)
+        }
+
+        .btn.p {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #111
+        }
+
+        .btn.p:hover {
+            color: #111;
+            opacity: .9
+        }
+
+        .btn:disabled {
+            opacity: .3;
+            cursor: default
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="top">
+            <a class="brand" href="index.html"><span class="sa">SA</span>Sujal Academy</a>
+            <div class="tabs" role="tablist" id="tabs"></div>
+            <a class="btn" href="index.html#subjects">← Back to site</a>
+        </div>
+        <div class="bar"><i id="prog"></i></div>
+    </header>
+    <div class="layout">
+        <aside>
+            <h2 id="track-name"></h2>
+            <nav id="list" aria-label="Lessons"></nav>
+        </aside>
+        <article id="lesson" aria-live="polite"></article>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="portal-bg.js"></script>
+    <script>
+        /* ---------- LESSON DATA: edit or add lessons here ---------- */
+        var TRACKS = {
+            python: {
+                name: "Python", lessons: [
+                    {
+                        t: "Variables", lead: "A variable is a name that holds a value. Python figures out the type for you.",
+                        code: [["python", 'name = "Asha"\nage = 15\nheight = 1.52\nprint("Hello,", name)\nprint(name, "is", age, "years old")\nprint(age + 5)'],],
+                        out: "Hello, Asha\nAsha is 15 years old\n20",
+                        task: "Make variables for your name and your favourite number. Print a sentence using both, then print the number multiplied by 3."
+                    },
+                    {
+                        t: "Loops", lead: "A loop repeats work so you do not have to copy and paste lines.",
+                        code: [["python", 'for i in range(1, 6):\n    print("Number", i)\n\ncount = 3\nwhile count > 0:\n    print("Countdown:", count)\n    count -= 1'],],
+                        out: "Number 1\nNumber 2\nNumber 3\nNumber 4\nNumber 5\nCountdown: 3\nCountdown: 2\nCountdown: 1",
+                        task: "Print the 7 times table from 7 x 1 to 7 x 10 using a for loop."
+                    },
+                    {
+                        t: "Functions", lead: "A function is a named block of code you can reuse. It can take inputs and give back a result.",
+                        code: [["python", 'def square(n):\n    return n * n\n\ndef greet(name, shout=False):\n    msg = "Hello, " + name\n    return msg.upper() if shout else msg\n\nprint(square(6))\nprint(greet("Ravi"))\nprint(greet("Ravi", shout=True))'],],
+                        out: "36\nHello, Ravi\nHELLO, RAVI",
+                        task: "Write a function is_even(n) that returns True when n is even. Test it with 4 and 7."
+                    },
+                    {
+                        t: "Projects", lead: "Time to combine variables, loops and functions into a real program: a number guessing game.",
+                        code: [["python", 'import random\n\nsecret = random.randint(1, 20)\ntries = 0\n\nwhile True:\n    guess = int(input("Guess a number (1-20): "))\n    tries += 1\n    if guess < secret:\n        print("Too low")\n    elif guess > secret:\n        print("Too high")\n    else:\n        print("Correct! Tries:", tries)\n        break'],],
+                        out: "Guess a number (1-20): 10\nToo low\nGuess a number (1-20): 15\nCorrect! Tries: 2",
+                        task: "Limit the player to 5 tries. If they run out, print the secret number."
+                    }]
+            },
+            web: {
+                name: "Web & HTML", lessons: [
+                    {
+                        t: "Tags", lead: "HTML describes a page using tags. Most tags have an opening and a closing part.",
+                        code: [["html", '<h1>My first page</h1>\n<p>This is a <strong>paragraph</strong> with bold text.</p>\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>'],],
+                        live: true, task: "Change the heading to your name and add a second paragraph about your hobby."
+                    },
+                    {
+                        t: "Links", lead: "The a tag makes a link. The href attribute says where it goes.",
+                        code: [["html", '<p>Visit <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a>.</p>\n<p><a href="#bottom">Jump to the bottom</a></p>\n<p id="bottom">You made it down here.</p>'],],
+                        live: true, task: "Add a link that opens a website you like in a new tab."
+                    },
+                    {
+                        t: "Images", lead: "The img tag shows a picture. The alt text describes it for screen readers and shows if the image fails.",
+                        code: [["html", '<img alt="A red square" width="120" height="120"\n  src="data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'120\'><rect width=\'120\' height=\'120\' fill=\'crimson\'/></svg>">\n<p>On your own site use src="photo.jpg".</p>'],],
+                        live: true, task: "Change the width and height, then edit the alt text to describe your own picture."
+                    },
+                    {
+                        t: "Forms", lead: "Forms collect information. Each input has a name, and a label tells the user what to type.",
+                        code: [["html", '<form onsubmit="event.preventDefault();alert(\'Hi \'+this.nm.value)">\n  <label>Your name <input name="nm" required></label>\n  <p><label><input type="checkbox"> I like coding</label></p>\n  <button>Say hello</button>\n</form>'],],
+                        live: true, task: "Add an email field and a dropdown (select) to choose a favourite language."
+                    }]
+            },
+            cj: {
+                name: "C & Java", lessons: [
+                    {
+                        t: "Logic", lead: "Programs decide using if, else if and else. The idea is the same in C and Java.",
+                        code: [["c", '#include <stdio.h>\n\nint main() {\n    int marks = 72;\n    if (marks >= 90) printf("A\\n");\n    else if (marks >= 60) printf("B\\n");\n    else printf("Keep going\\n");\n    return 0;\n}'], ["java", 'public class Main {\n    public static void main(String[] args) {\n        int marks = 72;\n        if (marks >= 90) System.out.println("A");\n        else if (marks >= 60) System.out.println("B");\n        else System.out.println("Keep going");\n    }\n}']],
+                        out: "B", task: "Add a grade C for marks from 40 to 59, then test with 45."
+                    },
+                    {
+                        t: "Arrays", lead: "An array stores many values of one type. Indexes start at 0.",
+                        code: [["c", '#include <stdio.h>\n\nint main() {\n    int a[5] = {4, 8, 15, 16, 23};\n    int sum = 0;\n    for (int i = 0; i < 5; i++) sum += a[i];\n    printf("Sum = %d\\n", sum);\n    return 0;\n}'], ["java", 'public class Main {\n    public static void main(String[] args) {\n        int[] a = {4, 8, 15, 16, 23};\n        int sum = 0;\n        for (int n : a) sum += n;\n        System.out.println("Sum = " + sum);\n    }\n}']],
+                        out: "Sum = 66", task: "Also find the largest number in the array."
+                    },
+                    {
+                        t: "Functions", lead: "Functions (called methods in Java) package code. In both languages you must say the return type.",
+                        code: [["c", '#include <stdio.h>\n\nint factorial(int n) {\n    int r = 1;\n    for (int i = 2; i <= n; i++) r *= i;\n    return r;\n}\n\nint main() {\n    printf("%d\\n", factorial(5));\n    return 0;\n}'], ["java", 'public class Main {\n    static int factorial(int n) {\n        int r = 1;\n        for (int i = 2; i <= n; i++) r *= i;\n        return r;\n    }\n    public static void main(String[] args) {\n        System.out.println(factorial(5));\n    }\n}']],
+                        out: "120", task: "Write a function power(base, exp) without using a library function."
+                    },
+                    {
+                        t: "OOP", lead: "Object oriented programming groups data and the actions on it into a class. Java is built around this idea.",
+                        code: [["java", 'class Student {\n    String name;\n    int marks;\n\n    Student(String name, int marks) {\n        this.name = name;\n        this.marks = marks;\n    }\n\n    void show() {\n        System.out.println(name + " scored " + marks);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Student s = new Student("Meera", 88);\n        s.show();\n    }\n}']],
+                        out: "Meera scored 88", task: "Add a method isPass() that returns true when marks are 40 or more, and print it."
+                    }]
+            }
+        };
+        /* ----------------------------------------------------------- */
+        var key = "sa-done", done = {}; try { done = JSON.parse(localStorage.getItem(key) || "{}") } catch (e) { }
+        var $ = function (i) { return document.getElementById(i) }, cur = { t: "python", i: 0 };
+        function save() { try { localStorage.setItem(key, JSON.stringify(done)) } catch (e) { } }
+        function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e }
+        function route() { var m = location.hash.slice(1).split("/"); var t = TRACKS[m[0]] ? m[0] : "python"; var i = parseInt(m[1], 10) - 1; cur = { t: t, i: i >= 0 && i < TRACKS[t].lessons.length ? i : 0 }; render() }
+        function go(t, i) { location.hash = t + "/" + (i + 1) }
+        function render() {
+            var T = TRACKS[cur.t], L = T.lessons[cur.i];
+            var tabs = $("tabs"); tabs.textContent = "";
+            Object.keys(TRACKS).forEach(function (k) { var b = el("button", "tab", TRACKS[k].name); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", k === cur.t); b.onclick = function () { go(k, 0) }; tabs.appendChild(b) });
+            $("track-name").textContent = T.name + " · " + T.lessons.length + " lessons";
+            var list = $("list"); list.textContent = "";
+            T.lessons.forEach(function (l, i) { var b = el("button", "lesson-link" + (done[cur.t + i] ? " done" : ""), (i + 1) + ". " + l.t); b.appendChild(el("b", null, "✓")); if (i === cur.i) b.setAttribute("aria-current", "true"); b.onclick = function () { go(cur.t, i) }; list.appendChild(b) });
+            var n = T.lessons.filter(function (l, i) { return done[cur.t + i] }).length;
+            $("prog").style.width = (n / T.lessons.length * 100) + "%";
+            var a = $("lesson"); a.textContent = "";
+            a.appendChild(el("div", "tag", T.name + " · Lesson " + (cur.i + 1) + " of " + T.lessons.length));
+            a.appendChild(el("h1", null, L.t)); a.appendChild(el("p", "lead", L.lead));
+            a.appendChild(el("h3", null, "Example"));
+            L.code.forEach(function (c) {
+                var box = el("div", "code"), h = el("div", "lang"); h.appendChild(el("span", null, c[0]));
+                var cp = el("button", null, "Copy"); cp.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(c[1]).then(function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy" }, 1200) }) };
+                h.appendChild(cp); box.appendChild(h); box.appendChild(el("pre", null, c[1])); a.appendChild(box)
+            });
+            if (L.out) { a.appendChild(el("div", "out", L.out)) }
+            if (L.live) {
+                a.appendChild(el("h3", null, "Try it live"));
+                var lab = el("div", "lab"), ta = el("textarea"); ta.value = L.code[0][1]; ta.spellcheck = false; ta.setAttribute("aria-label", "Edit HTML");
+                var fr = el("iframe"); fr.setAttribute("sandbox", "allow-scripts"); fr.title = "Preview";
+                var upd = function () { fr.srcdoc = '<body style="font-family:sans-serif;padding:8px">' + ta.value };
+                ta.oninput = upd; upd(); lab.appendChild(ta); lab.appendChild(fr); a.appendChild(lab)
+            }
+            a.appendChild(el("h3", null, "Your turn"));
+            var tr = el("div", "try"); tr.appendChild(el("p", null, L.task));
+            if (!L.live) tr.appendChild(el("p", "mono", cur.t === "python" ? "Run it at python.org/shell or in IDLE on your computer." : "Run it with gcc (C) or javac and java (Java), or use an online compiler."));
+            a.appendChild(tr);
+            var nv = el("div", "nav"), pv = el("button", "btn", "← Previous"), nx = el("button", "btn p", null);
+            pv.disabled = cur.i === 0; pv.onclick = function () { go(cur.t, cur.i - 1) };
+            var last = cur.i === T.lessons.length - 1; nx.textContent = last ? "Finish track ✓" : "Done, next lesson →";
+            nx.onclick = function () { done[cur.t + cur.i] = 1; save(); if (last) { render(); window.scrollTo(0, 0) } else go(cur.t, cur.i + 1) };
+            nv.appendChild(pv); nv.appendChild(nx); a.appendChild(nv);
+            document.title = L.t + " · " + T.name + " · Sujal Academy";
+        }
+        addEventListener("hashchange", function () { route(); window.scrollTo(0, 0) }); route();
+    </script>
+</body>
+
+</html>
