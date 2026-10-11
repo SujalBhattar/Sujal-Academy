@@ -913,19 +913,78 @@ button:focus-visible {
 }
 
 /* ===== v2: fixes ===== */
-.p-msg { position: sticky; top: 12px; z-index: 5 }            /* errors stay visible when you are scrolled down the notes list */
-.p-note, .p-course { animation: none }                         /* no flash every time a checkbox is ticked */
-.p-anim .p-note, .p-anim .p-course { animation: rise .6s ease both }
-.p-anim .p-note { animation-delay: calc(var(--i, 0) * 70ms) }
-@media (prefers-reduced-motion:reduce) { .p-anim .p-note, .p-anim .p-course { animation: none } }
-.p-check:focus-visible { outline: 2px solid #8a6a14; outline-offset: 3px }
+.p-msg {
+    position: sticky;
+    top: 12px;
+    z-index: 5
+}
+
+/* errors stay visible when you are scrolled down the notes list */
+.p-note,
+.p-course {
+    animation: none
+}
+
+/* no flash every time a checkbox is ticked */
+.p-anim .p-note,
+.p-anim .p-course {
+    animation: rise .6s ease both
+}
+
+.p-anim .p-note {
+    animation-delay: calc(var(--i, 0) * 70ms)
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .p-anim .p-note,
+    .p-anim .p-course {
+        animation: none
+    }
+}
+
+.p-check:focus-visible {
+    outline: 2px solid #8a6a14;
+    outline-offset: 3px
+}
 
 /* ===== v3: filter chips + password reset ===== */
-.p-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0 }
-.p-chip { min-height: 40px; padding: 8px 14px; background: transparent; border: 1px solid var(--line); color: var(--muted); font: .78rem "DM Mono", monospace; cursor: pointer; border-radius: 3px }
-.p-chip:hover { border-color: var(--gold); color: var(--ink) }
-.p-chip.is-on { border-color: var(--gold); color: var(--gold); background: rgba(216, 189, 104, .08) }
-#recover { margin-top: 30px }
+.p-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0
+}
+
+.p-chip {
+    min-height: 40px;
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font: .78rem "DM Mono", monospace;
+    cursor: pointer;
+    border-radius: 3px
+}
+
+.p-chip:hover {
+    border-color: var(--gold);
+    color: var(--ink)
+}
+
+.p-chip.is-on {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(216, 189, 104, .08)
+}
+
+#recover {
+    margin-top: 30px
+}
 
 /* ===== v4: last seen ===== */
-.p-seen { display: block; font: .8rem "DM Mono", monospace; color: #8ea397 }
+.p-seen {
+    display: block;
+    font: .8rem "DM Mono", monospace;
+    color: #8ea397
+}

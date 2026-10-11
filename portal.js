@@ -9,6 +9,7 @@
 
     const COURSES = ["Python", "C", "C++", "Java", "JavaScript", "HTML & CSS"];   // languages shown in the dropdowns: add or remove freely
     const BUCKET = "notes";
+    const NEXT = (function () { const n = new URLSearchParams(location.search).get("next"); return n && /^[a-z0-9._-]+\.html(#[\w\/-]*)?$/i.test(n) ? n : null; })();   // page to return to after login (own pages only)
 
     const $ = id => document.getElementById(id);
     const show = (el, on) => { if (el) el.hidden = !on; };
@@ -32,7 +33,7 @@
         return;
     }
 
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const sb = window.saClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);   // reuse the shared client
     let opening = false, recovering = false, filter = "All", user = null, isAdmin = false, profile = null, notes = [], done = new Set();
 
     /* ---------- landing: typing terminal ---------- */
@@ -311,6 +312,7 @@
         (pr.data || []).forEach(r => { if (r.done && ids.has(r.note_id)) counts[r.user_id] = (counts[r.user_id] || 0) + 1; });
         const total = notes.length;
         const rows = (p.data || []).filter(s => s.id !== user.id);
+        $("studentsPanel").querySelector("h2").textContent = "MY STUDENTS (" + rows.length + ")";
         box.innerHTML = rows.length ? rows.map(s => {
             const d = counts[s.id] || 0, pct = total ? Math.min(100, Math.round(d / total * 100)) : 0;
             return `<div class="p-stu"><strong>${esc(s.full_name || "Student")}${s.last_opened ? `<small class="p-seen">seen ${ago(s.last_opened)}</small>` : ""}</strong>
@@ -344,6 +346,7 @@
         if (event === "SIGNED_OUT" || !session) { recovering = false; return showLanding(); }
         if (recovering) return;
         if (user && session.user.id === user.id && event !== "INITIAL_SESSION") return;   // ignore tab-refocus / token refresh re-fires
+        if (event === "SIGNED_IN" && NEXT) { location.href = NEXT; return; }
         if (opening) return; opening = true;
         setTimeout(() => showApp(session.user).finally(() => { opening = false; }), 0);       // avoid awaiting supabase calls inside the auth callback
     });

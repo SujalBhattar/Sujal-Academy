@@ -393,6 +393,7 @@
         <div class="top">
             <a class="brand" href="index.html"><span class="sa">SA</span>Sujal Academy</a>
             <div class="tabs" role="tablist" id="tabs"></div>
+            <a class="btn" href="portal.html" data-account>Student Login</a>
             <a class="btn" href="index.html#subjects">← Back to site</a>
         </div>
         <div class="bar"><i id="prog"></i></div>
@@ -530,6 +531,8 @@
         }
         addEventListener("hashchange", function () { route(); window.scrollTo(0, 0) }); route();
     </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script defer src="auth.js"></script>
 </body>
 
 </html>

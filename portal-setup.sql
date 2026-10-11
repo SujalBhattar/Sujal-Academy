@@ -95,3 +95,11 @@ create policy "notes files delete" on storage.objects for delete to authenticate
 -- ===== make yourself the teacher (only needed once, and only if you are not the teacher yet) =====
 -- Remove the two dashes at the start of the next line and put your email in:
 -- update profiles set is_admin = true where id = (select id from auth.users where email = 'YOUR_EMAIL_HERE');
+
+-- ===== public student count: returns ONLY a number, never names or emails =====
+create or replace function public.student_count() returns integer
+language sql security definer stable set search_path = public as $$
+  select count(*)::int from profiles where not is_admin
+$$;
+revoke all on function public.student_count() from public;
+grant execute on function public.student_count() to anon, authenticated;

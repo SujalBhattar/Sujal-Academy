@@ -57,7 +57,7 @@ iframe{flex:1;width:100%;min-height:380px;border:0;background:#fff}
 <body>
 <header>
   <a class="logo" href="index.html"><span>SA</span><strong>SUJAL ACADEMY</strong></a>
-  <nav class="links"><a href="index.html">← Back to site</a><a href="portal.html">Student portal</a></nav>
+  <nav class="links"><a href="index.html">← Back to site</a><a href="learn.html">Learning Hub</a><a href="portal.html" data-account>Student portal</a><a href="#" data-logout hidden>Log out</a></nav>
 </header>
 <main>
   <h1>Code Lab</h1>
@@ -201,5 +201,7 @@ ed.addEventListener("keydown",e=>{
 addEventListener("hashchange",fromHash); fromHash();
 })();
 </script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script defer src="auth.js"></script>
 </body>
 </html>
