@@ -4,7 +4,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Learn · Sujal Academy</title>
+    <title>Learning Hub | Sujal Academy</title>
+    <meta name="description"
+        content="Short interactive lessons in Python, HTML, C and Java, with examples you can run and small challenges to try.">
+    <meta name="theme-color" content="#11100e">
+    <link rel="canonical" href="https://sujal-academy.vercel.app/learn.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:title" content="Learning Hub | Sujal Academy">
+    <meta property="og:description" content="Short interactive lessons in Python, HTML, C and Java.">
+    <meta property="og:image" content="https://sujal-academy.vercel.app/og-image.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -52,6 +60,10 @@
 
         * {
             box-sizing: border-box
+        }
+
+        .layout>* {
+            min-width: 0
         }
 
         html {
@@ -166,7 +178,7 @@
 
         @media(max-width:800px) {
             .layout {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 20px
             }
         }
@@ -319,13 +331,13 @@
 
         .lab {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr) 1fr;
             gap: 12px
         }
 
         @media(max-width:800px) {
             .lab {
-                grid-template-columns: 1fr
+                grid-template-columns: minmax(0, 1fr)
             }
         }
 

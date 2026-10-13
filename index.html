@@ -12,7 +12,11 @@
     <meta property="og:title" content="Sujal Academy | Learn. Understand. Create.">
     <meta property="og:description" content="Computers and programming, taught for understanding.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="og-image.png">
+    <meta property="og:image" content="https://sujal-academy.vercel.app/og-image.png">
+    <meta property="og:url" content="https://sujal-academy.vercel.app/">
+    <meta property="og:site_name" content="Sujal Academy">
+    <meta name="twitter:image" content="https://sujal-academy.vercel.app/og-image.png">
+    <link rel="canonical" href="https://sujal-academy.vercel.app/">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +33,7 @@
     <link rel="stylesheet" href="world.css">
 </head>
 
-<body>
+<body id="top">
 
     <!-- Physics Dual Cursor: Direct Dot + Spring Halo -->
     <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
@@ -38,7 +42,7 @@
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="navbar">
-        <a href="#" class="logo">
+        <a href="#top" class="logo" aria-label="Sujal Academy, back to top">
             <span class="logo-mark">SA</span>
             <span class="logo-text"><strong>SUJAL ACADEMY</strong><small>COMPUTERS • PROGRAMMING</small></span>
         </a>
@@ -47,7 +51,6 @@
             <a href="#subjects">Courses</a>
             <a href="#classroom">Classroom</a>
             <a href="#code-lab">Code Lab</a>
-            <a href="#resources" hidden>Resources</a>
             <a href="#about-sujal">About</a>
             <a href="#contact">Contact</a><a href="learn.html">Learning Hub</a><a href="portal.html" class="nav-portal"
                 data-account>Student Login</a><a href="#" class="nav-portal" data-logout hidden>Log out</a>
@@ -312,49 +315,6 @@
             </div>
         </section>
 
-        <!-- Resources hidden until real material is ready. To bring it back: delete the three "hidden" words
-             (this section, plus the Resources links in the top menu and footer) and renumber About to 06 and Contact to 07. -->
-        <section class="resources" id="resources" hidden>
-            <div class="section-heading">
-                <span class="section-number">05 / LEARNING MATERIAL</span>
-                <h2>Things to help you <span>learn better.</span></h2>
-                <p>Learning doesn't stop when the class ends. Use notes, exercises, quizzes and projects to keep
-                    exploring.</p>
-            </div>
-            <div class="resources-grid">
-                <article class="resource-card">
-                    <div class="resource-number">01</div>
-                    <div class="resource-icon">✎</div>
-                    <h3>NOTES</h3>
-                    <p>Clear explanations and revision material for the topics we're learning.</p><span
-                        class="resource-status">COMING SOON</span>
-                </article>
-                <article class="resource-card">
-                    <div class="resource-number">02</div>
-                    <div class="resource-icon">?</div>
-                    <h3>EXERCISES</h3>
-                    <p>Problems designed to turn understanding into actual skill.</p><span
-                        class="resource-status">COMING SOON</span>
-                </article>
-                <article class="resource-card">
-                    <div class="resource-number">03</div>
-                    <div class="resource-icon">✓</div>
-                    <h3>QUIZZES</h3>
-                    <p>Quick challenges to test what you know and find what needs more practice.</p><span
-                        class="resource-status">COMING SOON</span>
-                </article>
-                <article class="resource-card">
-                    <div class="resource-number">04</div>
-                    <div class="resource-icon">+</div>
-                    <h3>PROJECTS</h3>
-                    <p>Build things with what you've learned, especially in programming.</p><span
-                        class="resource-status">COMING SOON</span>
-                </article>
-            </div>
-            <div class="resources-bottom-note"><span>MORE MATERIAL</span>
-                <div class="resource-line"></div><span>BEING BUILT</span>
-            </div>
-        </section>
 
         <section class="about-sujal" id="about-sujal">
             <div class="about-layout">
@@ -431,7 +391,7 @@
     <footer class="site-footer">
         <div class="footer-main">
             <div class="footer-brand">
-                <a href="#" class="logo footer-logo">
+                <a href="#top" class="logo footer-logo" aria-label="Sujal Academy, back to top">
                     <span class="logo-mark">SA</span>
                     <span class="logo-text"><strong>SUJAL ACADEMY</strong><small>COMPUTERS • PROGRAMMING</small></span>
                 </a>
@@ -441,8 +401,7 @@
             <div class="footer-links">
                 <span class="footer-heading">EXPLORE</span>
                 <a href="#about">Method</a><a href="#subjects">Courses</a><a href="#classroom">Classroom</a><a
-                    href="#code-lab">Code Lab</a><a href="#resources" hidden>Resources</a><a
-                    href="#about-sujal">About</a><a href="#contact">Contact</a>
+                    href="#code-lab">Code Lab</a><a href="#about-sujal">About</a><a href="#contact">Contact</a>
             </div>
             <div class="footer-subjects">
                 <span class="footer-heading">THE CLASSROOM</span>
@@ -450,9 +409,9 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Sujal Academy</span>
+            <span>© <span id="year">2026</span> Sujal Academy</span>
             <span class="footer-bottom-note">Made with curiosity &lt;/&gt;</span>
-            <a href="#" class="back-to-top">↑ BACK TO TOP</a>
+            <a href="#top" class="back-to-top">↑ BACK TO TOP</a>
         </div>
     </footer>
 
@@ -613,6 +572,7 @@
     <script src="script.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
     <script defer src="auth.js"></script>
+    <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 
 </html>

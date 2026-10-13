@@ -3283,3 +3283,31 @@ input:focus-visible {
     color: var(--gold);
     border-color: var(--gold);
 }
+
+
+/* ---- cleanup: small-screen fixes ---- */
+.sound-toggle-btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+    .editor-top {
+        height: auto;
+        min-height: 52px;
+        flex-wrap: wrap;
+        row-gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .editor-top .editor-file {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* "something." was wider than its card at 320px */
+    .contact-content h2 {
+        font-size: clamp(2.6rem, 15vw, 4rem);
+    }
+}
