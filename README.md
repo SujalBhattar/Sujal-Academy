@@ -4,6 +4,16 @@
 
 Sujal Academy is a computers and programming learning website built to make technical concepts approachable through explanations, practice, and hands-on coding.
 
+<p align="center">
+  <img src="og-image.png" alt="Sujal Academy project cover" width="720">
+</p>
+
+<p align="center">
+  <a href="https://sujal-academy.vercel.app/"><strong>Visit the live website ↗</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/SujalBhattar/Sujal-Academy">Source code</a>
+</p>
+
 ## What it includes
 
 - A main landing page introducing the learning approach and available subjects.
@@ -12,6 +22,10 @@ Sujal Academy is a computers and programming learning website built to make tech
 - An in-browser Code Lab/compiler experience.
 - A student portal interface and account-related flows.
 - Responsive layouts, custom visual styling, and interactive page effects.
+
+## Inside the Code Lab
+
+The Code Lab demonstrates programming through an editor-style interface with a sample program, a run action, and a terminal-style output panel. The classroom area also includes an interactive chalkboard.
 
 ## Project structure
 
@@ -24,22 +38,18 @@ Sujal Academy is a computers and programming learning website built to make tech
 | `compiler.html` | Interactive coding / compiler page |
 | `portal.html`, `portal.css`, `portal.js` | Student portal interface |
 | `auth.js` | Authentication-related client logic |
-| `world.css`, `world.js`, `portal-bg.js` | Background visual effects |
 | `portal-setup.sql` | Portal database setup SQL |
+| `og-image.png` | Social preview / project cover image |
 
-## Live website
+## Run locally
 
-Visit **[sujal-academy.vercel.app](https://sujal-academy.vercel.app/)**.
-
-## Development
-
-This is a static HTML, CSS, and JavaScript project. Open the folder in VS Code and use a local HTTP server such as VS Code Live Server or:
+This is a static HTML, CSS, and JavaScript project. Open the folder in VS Code and use a local HTTP server such as:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+Then open [http://localhost:8000](http://localhost:8000).
 
 ## Important notes
 
